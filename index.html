@@ -18,5 +18,143 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 "DM San
 h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.05;margin:0}
 .wrap{max-width:960px;margin:0 auto;padding:0 20px}
 header{position:relative;display:flex;justify-content:space-between;align-items:center;padding:18px 0}
-.logo
+.logo{font:800 1.3rem "Bricolage Grotesque",system-ui,sans-serif;display:flex;align-items:center;gap:8px}
+.logo i{width:20px;height:20px;border-radius:50% 50% 50% 6px;background:var(--pink);display:inline-block}
+.lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--ink);font:500 .9rem "DM Sans",system-ui,sans-serif;padding:6px 14px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.hero{padding:44px 0 36px}
+.hero h1{font-size:clamp(2.6rem,10vw,5.2rem);font-weight:800;max-width:11ch}
+.hero p{max-width:46ch;color:var(--muted);margin:18px 0 26px;font-size:1.15rem}
+.btn{display:inline-block;border:2px solid var(--btn-ink);border-radius:14px;padding:12px 22px;font:500 1rem "DM Sans",sans-serif;text-decoration:none;cursor:pointer;color:#1b1740;background:var(--mint);box-shadow:4px 4px 0 var(--btn-ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--btn-ink)}
+.btn.alt{background:#fff}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+section{padding:34px 0}
+h2{font-size:clamp(1.8rem,6vw,2.6rem);margin-bottom:18px}
+.game{background:var(--card);border:2px solid var(--ink);border-radius:22px;padding:20px;display:grid;gap:18px}
+@media(min-width:720px){.game{grid-template-columns:1fr 1.3fr;align-items:center;padding:28px}}
+.game h3{font-size:1.8rem;margin-bottom:8px}
+#list{display:grid;gap:18px}
+.game p{color:var(--muted);margin:0 0 16px}
+.stage{aspect-ratio:4/3;border-radius:14px;background:var(--bg);border:2px dashed var(--line);display:grid;place-items:center;text-align:center;padding:14px;overflow:hidden}
+.stage iframe{width:100%;height:100%;border:0}
+.stage span{color:var(--muted)}
+.soon{border:2px dashed var(--line);border-radius:18px;padding:22px;color:var(--muted);margin-top:18px}
+.about{max-width:56ch;color:var(--muted)}
+footer{border-top:2px solid var(--line);margin-top:30px;padding:24px 0 36px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;color:var(--muted);font-size:.95rem}
+footer a{color:var(--ink);font-weight:500}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.set{position:relative}
+.gear{border:2px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font:500 .95rem "DM Sans",system-ui,sans-serif;padding:6px 14px;cursor:pointer}
+.gear b{font-weight:500}
+.panel{position:absolute;right:0;top:calc(100% + 8px);z-index:5;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:10px;display:grid;grid-template-columns:repeat(2,1fr);gap:6px;width:min(320px,calc(100vw - 40px))}
+[dir="rtl"] .panel{right:auto;left:0}
+.panel[hidden]{display:none}
+.panel button{border:2px solid transparent;border-radius:10px;background:none;color:var(--ink);font:500 .95rem "DM Sans",system-ui,sans-serif;padding:8px;cursor:pointer;text-align:center}
+.panel button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.game.solo{grid-template-columns:1fr}
+.big{font-size:3rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><i></i>Nexora Studio</div>
+    <div class="set">
+      <button class="gear" id="gear" aria-expanded="false" aria-controls="panel"><span aria-hidden="true">⚙</span> <b data-i="set">Settings</b></button>
+      <div class="panel" id="panel" hidden></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1 data-i="h1">Small games, big smiles.</h1>
+      <p data-i="sub">We make tiny, cozy games you can play right in your browser. No download needed.</p>
+      <div class="row">
+        <a class="btn" href="#games" data-i="cta">Play our games</a>
+        <a class="btn alt" id="igTop" href="https://instagram.com/YOUR_INSTAGRAM" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+
+    <section id="games">
+      <h2 data-i="gt">Our games</h2>
+      <div id="list"></div>
+      <div class="soon" data-i="soon">More games are on the way. Follow us on Instagram to see them first.</div>
+    </section>
+
+    <section>
+      <h2 data-i="at">About us</h2>
+      <p class="about" data-i="ad">Nexora Studio is a small indie team from Azerbaijan. We build simple, friendly games for everyone.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Nexora Studio</span>
+    <a id="igFoot" href="https://instagram.com/YOUR_INSTAGRAM" target="_blank" rel="noopener">Instagram</a>
+  </footer>
+</div>
+
+<script>
+/* ====== EDIT THESE ====== */
+const INSTAGRAM = "https://www.instagram.com/nexora_124";
+// Add a game: copy one { ... } block, put a comma between blocks.
+// url = web link where the game can be played inside the site (optional)
+// dl  = download link (optional)
+const GAMES = [
+  { title:"CuteSmall", url:"", dl:"https://drive.google.com/file/d/1ecXDkjDYjCWLoUNgDFLCBxhN1UjN2qGO/view?usp=drivesdk" }
+];
+/* ======================== */
+
+const L = {en:"English",tr:"Türkçe",az:"Azərbaycanca",ru:"Русский",ar:"العربية",zh:"中文",ja:"日本語",es:"Español",fr:"Français",no:"Norsk",sv:"Svenska",hi:"हिन्दी"};
+const T = {
+en:{set:"Settings",h1:"Small games, big smiles.",sub:"We make tiny, cozy games for your phone and browser.",cta:"See our games",gt:"Our games",desc:"A cute little game by Nexora Studio.",play:"Play now",tab:"Open in new tab",dl:"Download",ph:"Press “Play now” to start.",soon:"More games are on the way. Follow us on Instagram to see them first.",at:"About us",ad:"Nexora Studio is a small indie team from Azerbaijan. We build simple, friendly games for everyone.",nogame:"The game link isn’t set yet."},
+tr:{set:"Ayarlar",h1:"Küçük oyunlar, büyük gülümsemeler.",sub:"Telefonunuz ve tarayıcınız için küçük, sevimli oyunlar yapıyoruz.",cta:"Oyunlarımıza göz at",gt:"Oyunlarımız",desc:"Nexora Studio’dan sevimli küçük bir oyun.",play:"Şimdi oyna",tab:"Yeni sekmede aç",dl:"İndir",ph:"Başlamak için “Şimdi oyna”ya bas.",soon:"Yeni oyunlar yolda. İlk görmek için bizi Instagram’da takip et.",at:"Hakkımızda",ad:"Nexora Studio, Azerbaycan’dan küçük bir bağımsız ekip. Herkes için basit ve samimi oyunlar yapıyoruz.",nogame:"Oyun bağlantısı henüz eklenmedi."},
+az:{set:"Ayarlar",h1:"Kiçik oyunlar, böyük təbəssüm.",sub:"Telefonun və brauzerin üçün kiçik, şirin oyunlar hazırlayırıq.",cta:"Oyunlarımıza bax",gt:"Oyunlarımız",desc:"Nexora Studio-dan şirin kiçik oyun.",play:"İndi oyna",tab:"Yeni pəncərədə aç",dl:"Yüklə",ph:"Başlamaq üçün “İndi oyna” düyməsinə bas.",soon:"Yeni oyunlar yoldadır. Birinci görmək üçün bizi Instagram-da izlə.",at:"Haqqımızda",ad:"Nexora Studio Azərbaycandan olan kiçik indie komandadır. Hər kəs üçün sadə və xoş oyunlar hazırlayırıq.",nogame:"Oyunun linki hələ əlavə olunmayıb."},
+ru:{set:"Настройки",h1:"Маленькие игры, большие улыбки.",sub:"Мы делаем небольшие уютные игры для телефона и браузера.",cta:"Смотреть игры",gt:"Наши игры",desc:"Милая маленькая игра от Nexora Studio.",play:"Играть",tab:"Открыть в новой вкладке",dl:"Скачать",ph:"Нажмите «Играть», чтобы начать.",soon:"Скоро выйдут новые игры. Подписывайтесь на нас в Instagram, чтобы узнать первыми.",at:"О нас",ad:"Nexora Studio — небольшая инди-команда из Азербайджана. Мы делаем простые и добрые игры для всех.",nogame:"Ссылка на игру пока не добавлена."},
+ar:{set:"الإعدادات",h1:"ألعاب صغيرة، وابتسامات كبيرة.",sub:"نصنع ألعابًا صغيرة ولطيفة لهاتفك ومتصفحك.",cta:"شاهد ألعابنا",gt:"ألعابنا",desc:"لعبة صغيرة لطيفة من Nexora Studio.",play:"العب الآن",tab:"افتح في علامة تبويب جديدة",dl:"تحميل",ph:"اضغط «العب الآن» للبدء.",soon:"المزيد من الألعاب قادم. تابعنا على إنستغرام لتكون أول من يراها.",at:"من نحن",ad:"Nexora Studio فريق مستقل صغير من أذربيجان. نصنع ألعابًا بسيطة وودودة للجميع.",nogame:"لم تتم إضافة رابط اللعبة بعد."},
+zh:{set:"设置",h1:"小小游戏，大大笑容。",sub:"我们为手机和浏览器制作小巧可爱的游戏。",cta:"查看游戏",gt:"我们的游戏",desc:"Nexora Studio 出品的可爱小游戏。",play:"立即游玩",tab:"在新标签页打开",dl:"下载",ph:"点击“立即游玩”开始。",soon:"更多游戏即将推出。关注我们的 Instagram，第一时间了解。",at:"关于我们",ad:"Nexora Studio 是来自阿塞拜疆的小型独立团队。我们为所有人制作简单友好的游戏。",nogame:"游戏链接尚未添加。"},
+ja:{set:"設定",h1:"小さなゲームで、大きな笑顔を。",sub:"スマホとブラウザで遊べる、小さくて心地よいゲームを作っています。",cta:"ゲームを見る",gt:"ゲーム",desc:"Nexora Studio のかわいい小さなゲーム。",play:"今すぐ遊ぶ",tab:"新しいタブで開く",dl:"ダウンロード",ph:"「今すぐ遊ぶ」を押して始めましょう。",soon:"新作を準備中です。Instagram をフォローして最初にチェックしてください。",at:"私たちについて",ad:"Nexora Studio はアゼルバイジャン出身の小さなインディーチームです。誰でも楽しめるシンプルなゲームを作っています。",nogame:"ゲームのリンクはまだ設定されていません。"},
+es:{set:"Ajustes",h1:"Juegos pequeños, grandes sonrisas.",sub:"Hacemos juegos pequeños y acogedores para tu móvil y tu navegador.",cta:"Ver juegos",gt:"Nuestros juegos",desc:"Un juego pequeño y adorable de Nexora Studio.",play:"Jugar ahora",tab:"Abrir en pestaña nueva",dl:"Descargar",ph:"Pulsa «Jugar ahora» para empezar.",soon:"Vienen más juegos. Síguenos en Instagram para verlos primero.",at:"Sobre nosotros",ad:"Nexora Studio es un pequeño equipo indie de Azerbaiyán. Creamos juegos sencillos y amables para todos.",nogame:"El enlace del juego aún no está añadido."},
+fr:{set:"Réglages",h1:"Petits jeux, grands sourires.",sub:"Nous créons de petits jeux chaleureux pour votre téléphone et votre navigateur.",cta:"Voir les jeux",gt:"Nos jeux",desc:"Un adorable petit jeu de Nexora Studio.",play:"Jouer",tab:"Ouvrir dans un nouvel onglet",dl:"Télécharger",ph:"Appuyez sur « Jouer » pour commencer.",soon:"D’autres jeux arrivent. Suivez-nous sur Instagram pour les découvrir en premier.",at:"À propos",ad:"Nexora Studio est une petite équipe indépendante d’Azerbaïdjan. Nous créons des jeux simples et sympathiques pour tous.",nogame:"Le lien du jeu n’est pas encore ajouté."},
+no:{set:"Innstillinger",h1:"Små spill, store smil.",sub:"Vi lager små, koselige spill for mobilen og nettleseren din.",cta:"Se spillene",gt:"Spillene våre",desc:"Et søtt lite spill fra Nexora Studio.",play:"Spill nå",tab:"Åpne i ny fane",dl:"Last ned",ph:"Trykk «Spill nå» for å starte.",soon:"Flere spill er på vei. Følg oss på Instagram for å se dem først.",at:"Om oss",ad:"Nexora Studio er et lite indie-team fra Aserbajdsjan. Vi lager enkle og vennlige spill for alle.",nogame:"Spilllenken er ikke lagt til ennå."},
+sv:{set:"Inställningar",h1:"Små spel, stora leenden.",sub:"Vi gör små, mysiga spel för din mobil och webbläsare.",cta:"Se spelen",gt:"Våra spel",desc:"Ett gulligt litet spel från Nexora Studio.",play:"Spela nu",tab:"Öppna i ny flik",dl:"Ladda ner",ph:"Tryck på ”Spela nu” för att börja.",soon:"Fler spel är på väg. Följ oss på Instagram för att se dem först.",at:"Om oss",ad:"Nexora Studio är ett lite indieteam från Azerbajdzjan. Vi gör enkla och vänliga spel för alla.",nogame:"Spellänken har inte lagts till än."},
+hi:{set:"सेटिंग्स",h1:"छोटे खेल, बड़ी मुस्कान।",sub:"हम आपके फ़ोन और ब्राउज़र के लिए छोटे, प्यारे खेल बनाते हैं।",cta:"हमारे खेल देखें",gt:"हमारे खेल",desc:"Nexora Studio का एक प्यारा छोटा खेल।",play:"अभी खेलें",tab:"नए टैब में खोलें",dl:"डाउनलोड",ph:"शुरू करने के लिए “अभी खेलें” दबाएँ।",soon:"और खेल जल्द आ रहे हैं। सबसे पहले देखने के लिए Instagram पर हमें फ़ॉलो करें।",at:"हमारे बारे में",ad:"Nexora Studio अज़रबैजान की एक छोटी इंडी टीम है। हम सबके लिए सरल और दोस्ताना खेल बनाते हैं।",nogame:"खेल का लिंक अभी नहीं जोड़ा गया है।"}
+};
+let lang="en";
+const panel=document.getElementById("panel"),gear=document.getElementById("gear");
+Object.keys(L).forEach(k=>{const b=document.createElement("button");b.dataset.l=k;b.textContent=L[k];b.addEventListener("click",()=>{setLang(k);panel.hidden=true;gear.setAttribute("aria-expanded","false")});panel.appendChild(b)});
+gear.addEventListener("click",()=>{panel.hidden=!panel.hidden;gear.setAttribute("aria-expanded",String(!panel.hidden))});
+function setLang(l){
+  lang=l;document.documentElement.lang=l;document.documentElement.dir=(l==="ar")?"rtl":"ltr";
+  document.querySelectorAll("[data-i]").forEach(e=>{e.textContent=T[l][e.dataset.i]});
+  document.querySelectorAll(".gdesc").forEach(e=>{const g=e._g;e.textContent=(g.desc&&g.desc[l])||T[l].desc});
+  panel.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+}
+function render(){
+  const list=document.getElementById("list");
+  GAMES.forEach(g=>{
+    const c=document.createElement("div");c.className="game"+(g.url?"":" solo");
+    c.innerHTML='<div><h3></h3><p class="gdesc"></p><div class="row"></div></div>';
+    c.querySelector("h3").textContent=g.title;
+    c.querySelector(".gdesc")._g=g;
+    const row=c.querySelector(".row");
+    if(g.url){
+      const p=document.createElement("button");p.className="btn";p.dataset.i="play";row.appendChild(p);
+      const st=document.createElement("div");st.className="stage";st.innerHTML='<span data-i="ph"></span>';c.appendChild(st);
+      p.addEventListener("click",()=>{st.innerHTML="";const f=document.createElement("iframe");f.src=g.url;f.title=g.title;f.allow="fullscreen";st.appendChild(f)});
+      const t=document.createElement("a");t.className="btn alt";t.href=g.url;t.target="_blank";t.rel="noopener";t.dataset.i="tab";row.appendChild(t);
+    }
+    if(g.dl){const d=document.createElement("a");d.className="btn"+(g.url?" alt":"");d.href=g.dl;d.target="_blank";d.rel="noopener";d.dataset.i="dl";row.appendChild(d)}
+    list.appendChild(c);
+  });
+}
+document.getElementById("igTop").href=INSTAGRAM;
+document.getElementById("igFoot").href=INSTAGRAM;
+render();
+setLang("en");
+</script>
+</body>
+  </html>
   
