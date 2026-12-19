@@ -38,9 +38,6 @@ h2{font-size:clamp(1.8rem,6vw,2.6rem);margin-bottom:18px}
 .game h3{font-size:1.8rem;margin-bottom:8px}
 #list{display:grid;gap:18px}
 .game p{color:var(--muted);margin:0 0 16px}
-.stage{aspect-ratio:4/3;border-radius:14px;background:var(--bg);border:2px dashed var(--line);display:grid;place-items:center;text-align:center;padding:14px;overflow:hidden}
-.stage iframe{width:100%;height:100%;border:0}
-.stage span{color:var(--muted)}
 .soon{border:2px dashed var(--line);border-radius:18px;padding:22px;color:var(--muted);margin-top:18px}
 .about{max-width:56ch;color:var(--muted)}
 footer{border-top:2px solid var(--line);margin-top:30px;padding:24px 0 36px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;color:var(--muted);font-size:.95rem}
@@ -103,7 +100,8 @@ const INSTAGRAM = "https://www.instagram.com/nexora_124";
 // url = web link where the game can be played inside the site (optional)
 // dl  = download link (optional)
 const GAMES = [
-  { title:"CuteSmall", url:"https://mirmehdixudizade43-lgtm.github.io/Cute-small/", dl:"https://drive.google.com/file/d/1ecXDkjDYjCWLoUNgDFLCBxhN1UjN2qGO/view?usp=drivesdk" }
+  { title:"CuteSmall", url:"https://mirmehdixudizade43-lgtm.github.io/Cute-small/", dl:"https://drive.google.com/file/d/1ecXDkjDYjCWLoUNgDFLCBxhN1UjN2qGO/view?usp=drivesdk" },
+  { title:"OyunQutu", url:"https://mirmehdixudade43-lgtm.github.io/Oyunqutu/" }
 ];
 /* ======================== */
 
@@ -141,10 +139,7 @@ function render(){
     c.querySelector(".gdesc")._g=g;
     const row=c.querySelector(".row");
     if(g.url){
-      const p=document.createElement("button");p.className="btn";p.dataset.i="play";row.appendChild(p);
-      const st=document.createElement("div");st.className="stage";st.innerHTML='<span data-i="ph"></span>';c.appendChild(st);
-      p.addEventListener("click",()=>{st.innerHTML="";const f=document.createElement("iframe");f.src=g.url;f.title=g.title;f.allow="fullscreen";st.appendChild(f)});
-      const t=document.createElement("a");t.className="btn alt";t.href=g.url;t.target="_blank";t.rel="noopener";t.dataset.i="tab";row.appendChild(t);
+      const p=document.createElement("a");p.className="btn";p.href=g.url;p.target="_blank";p.rel="noopener";p.dataset.i="play";row.appendChild(p);
     }
     if(g.dl){const d=document.createElement("a");d.className="btn"+(g.url?" alt":"");d.href=g.dl;d.target="_blank";d.rel="noopener";d.dataset.i="dl";row.appendChild(d)}
     list.appendChild(c);
